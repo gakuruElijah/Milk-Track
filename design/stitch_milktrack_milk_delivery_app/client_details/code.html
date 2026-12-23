@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Details — MilkTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#134E8E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001C3B',
+        'light-secondary': '#4F5F7A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#20314A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F2',
+        'light-on-background': '#191C20',
+        'light-surface': '#FAF8F2',
+        'light-on-surface': '#191C20',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E5E0D5',
+        'light-on-surface-variant': '#424750',
+        'light-outline': '#737781',
+        'light-outline-variant': '#C2C6D2',
+        'dark-primary': '#A7C8FF',
+        'dark-on-primary': '#003060',
+        'dark-primary-container': '#134E8E',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#B6C7E6',
+        'dark-on-secondary': '#20314A',
+        'dark-secondary-container': '#374761',
+        'dark-on-secondary-container': '#D5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E8',
+        'dark-surface': '#111318',
+        'dark-on-surface': '#E2E2E8',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2024',
+        'dark-surface-container-high': '#282A2F',
+        'dark-on-surface-variant': '#C2C6D2',
+        'dark-outline': '#8C919B',
+        'dark-outline-variant': '#424750',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Detail Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../clients/ClientsList.html" aria-label="Back to clients" class="w-11 h-11 rounded-full text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Client details</h1>
+      </div>
+      <a href="../add-edit-client/AddEditClient.html" aria-label="Edit client" class="w-11 h-11 rounded-full text-light-primary hover:bg-light-surface-container-low inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Profile Info Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Mukamana Claudine</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kicukiro · Niboye · 2 L/day</p>
+            <p class="font-mono text-mono-md text-light-on-surface-variant mt-1 tabular-nums" data-design-text-token="mono-md">+250 788 412 390</p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Active</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="tel:+250788412390" class="min-h-12 px-4 py-3 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call</span>
+          </a>
+          <a href="https://wa.me/250788412390" class="min-h-12 px-4 py-3 rounded-md bg-success-container text-on-success-container font-label text-label-lg inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">WhatsApp</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- This Month's Summary -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">December 2026 summary</h3>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">13 of 14 days</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Days served</span>
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">13 days</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Total litres</span>
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">26 L</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Amount due</span>
+            <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">13,000 RWF</span>
+          </div>
+          <div class="bg-light-surface-container-low rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Amount paid</span>
+            <span class="font-headline text-title-lg text-on-success-container tabular-nums" data-design-text-token="title-lg">0 RWF</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-warning-container text-on-warning-container rounded-md px-4 py-3">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Balance owed</span>
+          <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">13,000 RWF</span>
+        </div>
+
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-12 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          <span data-design-text-token="label-lg">Record payment</span>
+        </button>
+      </section>
+
+      <!-- Calendar View -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Delivery calendar · Dec</h3>
+          <div class="flex items-center gap-3 font-label text-label-sm">
+            <span class="inline-flex items-center gap-1 text-on-success-container"><span class="w-2.5 h-2.5 rounded-full bg-success inline-block"></span> Delivered</span>
+            <span class="inline-flex items-center gap-1 text-light-on-error-container"><span class="w-2.5 h-2.5 rounded-full bg-light-error inline-block"></span> Missed</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5 text-center font-label text-label-sm text-light-on-surface-variant">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 text-center font-label text-label-md tabular-nums">
+          <span class="h-9"></span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">1</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">2</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">3</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">4</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">5</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">6</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">7</span>
+          <span class="h-9 rounded-sm bg-light-error-container text-light-on-error-container flex items-center justify-center">8</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">9</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">10</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">11</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">12</span>
+          <span class="h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center">13</span>
+          <span class="h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">14</span>
+          <span class="h-9 rounded-sm bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">15</span>
+          <span class="h-9 rounded-sm bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">16</span>
+          <span class="h-9 rounded-sm bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">17</span>
+          <span class="h-9 rounded-sm bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">18</span>
+          <span class="h-9 rounded-sm bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">19</span>
+          <span class="h-9 rounded-sm bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center">20</span>
+        </div>
+      </section>
+
+      <!-- Payment History -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Payment history</h3>
+        <div class="divide-y divide-light-outline-variant">
+          <div class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">November bill</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Paid Dec 02 · Mobile Money</p>
+            </div>
+            <span class="font-headline text-title-md text-success tabular-nums" data-design-text-token="title-md">30,000 RWF</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">October bill</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Paid Nov 03 · Cash</p>
+            </div>
+            <span class="font-headline text-title-md text-success tabular-nums" data-design-text-token="title-md">29,000 RWF</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Tabs) -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5">
+        <a href="../home/HomeDashboard.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../deliveries/TodaysDeliveries.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_shipping</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Deliveries</span>
+        </a>
+        <a href="../clients/ClientsList.html" aria-current="page" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Clients</span>
+        </a>
+        <a href="../suppliers/Suppliers.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Suppliers</span>
+        </a>
+        <a href="../payments/Payments.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Payments</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

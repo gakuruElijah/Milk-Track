@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today&#39;s Deliveries — MilkTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#134E8E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001C3B',
+        'light-secondary': '#4F5F7A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF1FF',
+        'light-on-secondary-container': '#20314A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F2',
+        'light-on-background': '#191C20',
+        'light-surface': '#FAF8F2',
+        'light-on-surface': '#191C20',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F1EA',
+        'light-surface-container': '#EDE9E0',
+        'light-surface-container-high': '#E5E0D5',
+        'light-on-surface-variant': '#424750',
+        'light-outline': '#737781',
+        'light-outline-variant': '#C2C6D2',
+        'dark-primary': '#A7C8FF',
+        'dark-on-primary': '#003060',
+        'dark-primary-container': '#134E8E',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#B6C7E6',
+        'dark-on-secondary': '#20314A',
+        'dark-secondary-container': '#374761',
+        'dark-on-secondary-container': '#D5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111318',
+        'dark-on-background': '#E2E2E8',
+        'dark-surface': '#111318',
+        'dark-on-surface': '#E2E2E8',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#191C20',
+        'dark-surface-container': '#1D2024',
+        'dark-surface-container-high': '#282A2F',
+        'dark-on-surface-variant': '#C2C6D2',
+        'dark-outline': '#8C919B',
+        'dark-outline-variant': '#424750',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-lg text-light-on-surface block leading-tight" data-design-text-token="title-lg">Deliveries</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Mon, Dec 14, 2026</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../reports/Reports.html" aria-label="Reports" class="w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+        </a>
+        <a href="../settings/Settings.html" aria-label="Settings" class="w-11 h-11 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Progress Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Today&#39;s progress</span>
+          <span id="progress-label" class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">38 of 42 served</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+          <div id="progress-bar" class="h-full bg-success rounded-full transition-colors duration-state-change" style="width: 90%;"></div>
+        </div>
+        <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant font-label tabular-nums">
+          <span data-design-text-token="label-sm">78 L delivered</span>
+          <span data-design-text-token="label-sm">4 remaining</span>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <section aria-label="Filter deliveries" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <button data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip min-h-10 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">All (6)</span>
+        </button>
+        <button data-filter="pending" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip min-h-10 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Pending (2)</span>
+        </button>
+        <button data-filter="delivered" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip min-h-10 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Delivered (3)</span>
+        </button>
+        <button data-filter="missed" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip min-h-10 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Missed (1)</span>
+        </button>
+      </section>
+
+      <!-- Location Group: Kicukiro -->
+      <section class="flex flex-col gap-gutter-sm delivery-group">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface flex items-center gap-1.5" data-design-text-token="title-md">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+            <span>Kicukiro</span>
+          </h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">2 clients</span>
+        </div>
+
+        <!-- Client Row 1 (Pending) -->
+        <article data-status="pending" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="delivery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <a href="../client-details/ClientDetails.html" class="font-title text-title-md text-light-on-surface hover:underline" data-design-text-token="title-md">Mukamana Claudine</a>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kicukiro · Niboye</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="tel:+250788412390" aria-label="Call Mukamana Claudine" class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+              </a>
+              <button type="button" aria-label="Open map pin for Niboye" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin_drop</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-light-surface-container-low rounded-md px-3 py-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Today&#39;s litres</span>
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Decrease litres" class="litre-dec w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-title-md inline-flex items-center justify-center">−</button>
+              <span class="litre-val font-headline text-title-lg text-light-primary tabular-nums min-w-10 text-center" data-design-text-token="title-lg">2 L</span>
+              <button type="button" aria-label="Increase litres" class="litre-inc w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-title-md inline-flex items-center justify-center">+</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="btn-deliver min-h-12 rounded-md bg-success text-on-success font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Delivered</span>
+            </button>
+            <button type="button" class="btn-miss min-h-12 rounded-md bg-light-error text-light-on-error font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+              <span data-design-text-token="label-lg">Missed</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Client Row 2 (Delivered) -->
+        <article data-status="delivered" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="delivery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <a href="../client-details/ClientDetails.html" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ndayisaba Patrick</a>
+                <span class="status-pill inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Delivered</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kicukiro · Kagarama · <span class="tabular-nums font-bold">2 L</span></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="tel:+250788745201" aria-label="Call Ndayisaba Patrick" class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+              </a>
+              <button type="button" aria-label="Open map pin for Kagarama" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin_drop</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="btn-deliver min-h-12 rounded-md bg-success text-on-success font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Delivered</span>
+            </button>
+            <button type="button" class="btn-miss min-h-12 rounded-md bg-light-error-container text-light-on-error-container font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+              <span data-design-text-token="label-lg">Missed</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Location Group: Kimironko -->
+      <section class="flex flex-col gap-gutter-sm delivery-group">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface flex items-center gap-1.5" data-design-text-token="title-md">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+            <span>Kimironko</span>
+          </h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">2 clients</span>
+        </div>
+
+        <!-- Client Row 3 (Pending) -->
+        <article data-status="pending" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="delivery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <a href="../client-details/ClientDetails.html" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Habimana Jean Paul</a>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kimironko · Bibare</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="tel:+250788523118" aria-label="Call Habimana Jean Paul" class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+              </a>
+              <button type="button" aria-label="Open map pin for Bibare" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin_drop</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-light-surface-container-low rounded-md px-3 py-2">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Today&#39;s litres</span>
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Decrease litres" class="litre-dec w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-title-md inline-flex items-center justify-center">−</button>
+              <span class="litre-val font-headline text-title-lg text-light-primary tabular-nums min-w-10 text-center" data-design-text-token="title-lg">3 L</span>
+              <button type="button" aria-label="Increase litres" class="litre-inc w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-title-md inline-flex items-center justify-center">+</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="btn-deliver min-h-12 rounded-md bg-success text-on-success font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Delivered</span>
+            </button>
+            <button type="button" class="btn-miss min-h-12 rounded-md bg-light-error text-light-on-error font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+              <span data-design-text-token="label-lg">Missed</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Client Row 4 (Delivered) -->
+        <article data-status="delivered" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="delivery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <a href="../client-details/ClientDetails.html" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mukeshimana Alice</a>
+                <span class="status-pill inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Delivered</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kimironko · Zindiro · <span class="tabular-nums font-bold">4 L</span></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="tel:+250788856912" aria-label="Call Mukeshimana Alice" class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+              </a>
+              <button type="button" aria-label="Open map pin for Zindiro" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin_drop</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="btn-deliver min-h-12 rounded-md bg-success text-on-success font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Delivered</span>
+            </button>
+            <button type="button" class="btn-miss min-h-12 rounded-md bg-light-error-container text-light-on-error-container font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+              <span data-design-text-token="label-lg">Missed</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Location Group: Remera -->
+      <section class="flex flex-col gap-gutter-sm delivery-group">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface flex items-center gap-1.5" data-design-text-token="title-md">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span>
+            <span>Remera</span>
+          </h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">2 clients</span>
+        </div>
+
+        <!-- Client Row 5 (Missed) -->
+        <article data-status="missed" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="delivery-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <a href="../client-details/ClientDetails.html" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Uwase Marie Claire</a>
+                <span class="status-pill inline-flex items-center px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Missed</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Remera · Gisimenti · <span class="tabular-nums font-bold">1.5 L</span></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <a href="tel:+250788634805" aria-label="Call Uwase Marie Claire" class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+              </a>
+              <button type="button" aria-label="Open map pin for Gisimenti" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin_drop</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="btn-deliver min-h-12 rounded-md bg-success-container text-on-success-container font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Delivered</span>
+            </button>
+            <button type="button" class="btn-miss min-h-12 rounded-md bg-light-error text-light-on-error font-label text-label-lg inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+              <span data-design-text-token="label-lg">Missed</span>
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Tabs) -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5">
+        <a href="../home/HomeDashboard.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../deliveries/TodaysDeliveries.html" aria-current="page" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_shipping</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Deliveries</span>
+        </a>
+        <a href="../clients/ClientsList.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Clients</span>
+        </a>
+        <a href="../suppliers/Suppliers.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Suppliers</span>
+        </a>
+        <a href="../payments/Payments.html" class="min-h-14 py-2 flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Payments</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.delivery-card');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const filter = chip.dataset.filter;
+          chips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          chip.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+
+          cards.forEach((card) => {
+            const show = filter === 'all' || card.dataset.status === filter;
+            card.hidden = !show;
+          });
+        });
+      });
+
+      document.querySelectorAll('.litre-inc').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const valEl = btn.parentElement.querySelector('.litre-val');
+          const num = parseFloat(valEl.textContent) || 1;
+          valEl.textContent = (num + 0.5).toFixed(num % 1 === 0 ? 1 : 0).replace('.0', '') + ' L';
+        });
+      });
+
+      document.querySelectorAll('.litre-dec').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const valEl = btn.parentElement.querySelector('.litre-val');
+          const num = parseFloat(valEl.textContent) || 1;
+          if (num > 0.5) {
+            valEl.textContent = (num - 0.5).toFixed(num % 1 === 0 ? 1 : 0).replace('.0', '') + ' L';
+          }
+        });
+      });
+
+      document.querySelectorAll('.btn-deliver').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.delivery-card');
+          card.dataset.status = 'delivered';
+          btn.classList.remove('bg-success-container', 'text-on-success-container');
+          btn.classList.add('bg-success', 'text-on-success');
+          const missBtn = card.querySelector('.btn-miss');
+          missBtn.classList.remove('bg-light-error', 'text-light-on-error');
+          missBtn.classList.add('bg-light-error-container', 'text-light-on-error-container');
+        });
+      });
+
+      document.querySelectorAll('.btn-miss').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.delivery-card');
+          card.dataset.status = 'missed';
+          btn.classList.remove('bg-light-error-container', 'text-light-on-error-container');
+          btn.classList.add('bg-light-error', 'text-light-on-error');
+          const delBtn = card.querySelector('.btn-deliver');
+          delBtn.classList.remove('bg-success', 'text-on-success');
+          delBtn.classList.add('bg-success-container', 'text-on-success-container');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
